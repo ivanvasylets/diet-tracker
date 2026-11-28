@@ -7,6 +7,7 @@ import { searchUsda, lookupBarcode } from "./foodApi.js";
 import { startScan, stopScan, isScanning } from "./scanner.js";
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+const RING_SEGMENT_GAP = 2;
 const MEAL_NAMES = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snacks: "Snacks" };
 const RECENT_FOODS_LIMIT = 15;
 
@@ -104,9 +105,13 @@ function renderToday() {
         const ratio = goal > 0 ? value / goal : 0;
         const remaining = goal - value;
 
-        const fill = card.querySelector(".ring-fill");
-        fill.style.strokeDasharray = RING_CIRCUMFERENCE;
-        fill.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - Math.min(ratio, 1));
+        if (macro === "calories") {
+            renderCalorieSegments(card, total, ratio);
+        } else {
+            const fill = card.querySelector(".ring-fill");
+            fill.style.strokeDasharray = RING_CIRCUMFERENCE;
+            fill.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - Math.min(ratio, 1));
+        }
 
         card.querySelector(".ring-percent").textContent = `${Math.round(ratio * 100)}%`;
         card.querySelector(".ring-value").textContent = `${fmt(value)} / ${fmt(goal)} ${unit}`;
@@ -139,6 +144,25 @@ function renderToday() {
 
     const previousKey = dateKey(addDays(currentDate, -1));
     $("#copy-previous").classList.toggle("hidden", entries.length > 0 || getEntries(previousKey).length === 0);
+}
+
+// The filled part of the calorie ring is split by calories from protein (4/g), carbs (4/g) and fat (9/g)
+function renderCalorieSegments(card, total, ratio) {
+    const filled = RING_CIRCUMFERENCE * Math.min(ratio, 1);
+    const parts = { protein: total.protein * 4, carbs: total.carbs * 4, fat: total.fat * 9 };
+    const sum = parts.protein + parts.carbs + parts.fat;
+
+    let start = 0;
+    for (const macro of ["protein", "carbs", "fat"]) {
+        const length = sum > 0 ? filled * parts[macro] / sum : 0;
+        const segment = card.querySelector(`.ring-seg.${macro}`);
+        segment.style.strokeDasharray = `${Math.max(length - RING_SEGMENT_GAP, 0)} ${RING_CIRCUMFERENCE}`;
+        segment.style.strokeDashoffset = -start;
+        start += length;
+    }
+
+    const share = macro => sum > 0 ? Math.round(parts[macro] / sum * 100) : 0;
+    card.querySelector(".ring").title = `Calories from protein ${share("protein")}% · carbs ${share("carbs")}% · fat ${share("fat")}%`;
 }
 
 $("#prev-day").addEventListener("click", () => {

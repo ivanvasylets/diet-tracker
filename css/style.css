@@ -324,11 +324,19 @@ main {
     transition: stroke-dashoffset 0.5s ease, stroke 0.3s;
 }
 
-.ring-card[data-key="calories"] .ring-fill { stroke: var(--calories); }
 .ring-card[data-key="protein"] .ring-fill { stroke: var(--protein); }
 .ring-card[data-key="carbs"] .ring-fill { stroke: var(--carbs); }
 .ring-card[data-key="fat"] .ring-fill { stroke: var(--fat); }
-.ring-card.over .ring-fill { stroke: var(--critical); }
+
+/* Calorie ring is split into the share of calories from each macro */
+.ring-seg {
+    stroke-dasharray: 0 326.73;
+    transition: stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease;
+}
+
+.ring-seg.protein { stroke: var(--protein); }
+.ring-seg.carbs { stroke: var(--carbs); }
+.ring-seg.fat { stroke: var(--fat); }
 
 .ring-center {
     position: absolute;
