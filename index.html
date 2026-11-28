@@ -8,7 +8,8 @@
     <title>Macro Tracker</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Bump ?v= here and in the imports at the top of js/app.js on every release, so browsers don't mix cached old files with new ones -->
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
     <header class="topbar">
@@ -352,6 +353,6 @@
         </form>
     </dialog>
 
-    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

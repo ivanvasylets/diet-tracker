@@ -2,9 +2,9 @@ import {
     state, MACROS, replaceState, dateKey, addDays,
     getEntries, addEntry, updateEntry, deleteEntry, copyDay, sumEntries, getRecentFoods,
     isFoodSaved, saveFood, removeSavedFood, setGoals, setApiKey
-} from "./storage.js";
-import { searchUsda, lookupBarcode } from "./foodApi.js";
-import { startScan, stopScan, isScanning } from "./scanner.js";
+} from "./storage.js?v=3";
+import { searchUsda, lookupBarcode } from "./foodApi.js?v=3";
+import { startScan, stopScan, isScanning } from "./scanner.js?v=3";
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
 const RING_SEGMENT_GAP = 2;

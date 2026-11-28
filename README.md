@@ -10,6 +10,10 @@ py -m http.server 8000
 
 Then open http://localhost:8000. (Opening `index.html` directly won't work because the scripts are ES modules.)
 
+## Releasing changes
+
+Bump the `?v=` number in `index.html` and in the imports at the top of `js/app.js` before pushing. Browsers cache files for a few minutes, and without a new number they can mix a new page with an old script.
+
 ## Adding food
 
 - **Search** – USDA FoodData Central.
